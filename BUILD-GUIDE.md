@@ -75,8 +75,8 @@ flowchart LR
 | Broker value | Broker tier plus hit ratio | Top 15, Core 9, Emerging 4, plus `hit_ratio × 10` | `pts_broker` | Docket | — |
 | Loss history | Points for five-year incurred losses | `15 × (1 − LEAST(1, incurred_5y / 250000))`; 0 if loss runs are missing | `pts_loss` | Docket | — |
 | Concentration | Points for coastal TIV added | `10 × (1 − LEAST(1, coastal_tiv / 40000000))` | `pts_concentration` | Docket, Portfolio fit | — |
-| Coastal location | A location within 16 km of the coast in FL, TX, or LA | `km_to_coast <= 16 AND state IN ('FL', 'TX', 'LA')` | `LOCATION_EXPOSURE.is_coastal` | Portfolio fit | SUB-1003: 4 of 5 hotels ($52.5M) within 16 km (story 3) |
-| Coastal share before and after | Portfolio coastal TIV over total TIV, without and with the submission | `coastal_tiv / portfolio_tiv`, then adding the submission's TIV to both | `PORTFOLIO_EXPOSURE`, `LOCATION_EXPOSURE` via `lib/live-data.ts` | Portfolio fit | — |
+| Coastal location | A location within 16 km of the coast in FL, TX, or LA | `km_to_coast <= 16 AND state IN ('FL', 'TX', 'LA')` | `LOCATION_EXPOSURE.is_coastal` | Portfolio fit | SUB-1003: 4 of 5 hotels ($43.9M of $52.5M TIV) within 16 km (story 3) |
+| Coastal share before and after | Portfolio coastal TIV over total TIV, without and with the submission | `coastal_tiv / portfolio_tiv`, then adding the submission's coastal TIV and total TIV | `PORTFOLIO_EXPOSURE`, `LOCATION_EXPOSURE` via `lib/live-data.ts` | Portfolio fit | — |
 | Average fit score | Mean fit score in a slice | `AVG(sc.fit_score)` | `SUBMISSIONS_SV.avg_fit_score` | Ask | — |
 
 Dashes mean the value isn't a planted story; read it in the app. The weights are illustrative, not a rating or pricing model.
