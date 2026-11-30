@@ -22,12 +22,7 @@ The app is branded **Quorvane Submission Desk**, a fictional commercial property
 
 ### Story on this synthetic data set
 
-1. **Kelridge Office Partners** (SUB-1004), a clean, complete office risk from a Top broker, ranks **first by fit score** but is **130th first in, first out**.
-2. **Gravelin Distribution** (SUB-1002) declares a warehouse, but its operations description mentions seasonal fireworks storage. `AI_CLASSIFY` assigns the fireworks class, which is out of appetite.
-3. **Marquette Shores Hospitality** (SUB-1003) schedules five beachfront hotels ($52.5M) along Florida's Gulf coast, where the book already holds heavy exposure.
-4. **Tollbridge Kitchen Co** (SUB-1001) arrived without loss runs; the app drafts the request to the broker.
-
-See [data/README.md](data/README.md) for how the data and stories are generated.
+Four planted submissions show the workflow, such as a clean office risk that ranks first by fit score but 130th first in, first out, and a warehouse whose operations reveal fireworks storage. See [data/README.md](data/README.md) for the stories and how the data is generated.
 
 ## Prerequisites
 
@@ -108,20 +103,6 @@ To refresh the Sample-mode files from your own Live run: start `npm run dev` wit
 
   Yours will differ. The app shows the measured time on each live response.
 
-## How the fit score works
-
-`SUBMISSION_SCORES` adds five parts, out of 100:
-
-| Part | Points | Rule |
-| --- | --- | --- |
-| Appetite | 35 / 18 / 0 | In / refer / out. Refer if the class needs referral, any location is within 16 km of the coast in FL, TX, or LA, the account is in LA, TIV exceeds the class maximum, five-year incurred is above $250K, or more than one claim is open |
-| Completeness | 0–20 | Application, statement of values, and five years of loss runs |
-| Broker value | 4–25 | Tier (Top 15, Core 9, Emerging 4) plus hit ratio × 10 |
-| Loss history | 0–15 | 15 × (1 − incurred ÷ $250K); 0 if loss runs are missing |
-| Concentration | 0–10 | 10 × (1 − coastal TIV added ÷ $40M) |
-
-Out-of-appetite submissions are capped at 15. The weights are illustrative; see "Customize with Cortex Code".
-
 ## Known limitations
 
 - **Clean synthetic documents.** The PDFs are generated one-page layouts with embedded text. On them, `AI_EXTRACT` matched the generator's values for all 150 insured names and TIVs and all 745 loss-run rows. Scanned, multi-page, or handwritten broker packets will be less accurate; measure on your own keyed sample (`LOSS_RUNS_KEYED` shows the pattern).
@@ -139,9 +120,21 @@ Out-of-appetite submissions are capped at 15. The weights are illustrative; see 
 - "Extract 30 of my sample submissions and measure field accuracy against my keyed data."
 - "Weight the fit score toward my target classes and explain each component."
 
+For the full walkthrough, see [Build it with CoCo](BUILD-GUIDE.md#build-it-with-coco).
+
+## How it works
+
+- **Document AI:** setup runs `AI_PARSE_DOCUMENT`, `AI_EXTRACT` (with citations and loss-run tables), and `AI_CLASSIFY` once over the bundled PDFs.
+- **Rules in SQL:** `SUBMISSION_SCORES` computes appetite, completeness, and a five-part fit score out of 100; `LOCATION_EXPOSURE` measures distance to coast and nearby portfolio TIV.
+- **Ask:** a Cortex Agent uses Cortex Analyst on `SUBMISSIONS_SV` and Cortex Search on the appetite guide.
+- **Data layer:** `lib/types.ts` is the interface, with `lib/mock-data.ts` (Sample) and `lib/live-data.ts` (Live, bind variables).
+
+For the architecture, KPI definitions, and how to adapt the pack with Cortex Code, see [BUILD-GUIDE.md](BUILD-GUIDE.md).
+
 ## Project layout
 
 ```text
+BUILD-GUIDE.md       Architecture, KPIs, and how to adapt the pack with Cortex Code
 app/                 Next.js App Router pages (queue, submission, portfolio, ask) and the /api/data route
 components/          Shell (top bar, tabs, environment badge, theme), Brand (logo), reasoning and streaming AI drafts, UI kit
 lib/types.ts         Data interface used by every screen
