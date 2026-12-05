@@ -108,23 +108,24 @@ export default function Docket() {
           </div>
           <div className="relative overflow-auto max-h-[640px] border-t" style={{ borderColor: 'var(--rule)' }}>
             {rows.length === 0 ? <div className="p-4"><Empty title="No submissions match">Clear a filter to see more of the docket.</Empty></div> : (
-              <table className="dtable min-w-[680px]" aria-label="Submissions">
+              <table className="dtable md:min-w-[680px] w-full" aria-label="Submissions">
                 <thead><tr>
                   <th>{sort === 'fifo' ? 'FIFO' : 'Rank'}</th><th>Insured</th>
-                  <th><button className="inline-flex items-center gap-1 uppercase" onClick={() => setSort('tiv')}>TIV<ArrowDownUp className="w-3 h-3" aria-hidden /></button></th>
-                  <th>Appetite</th><th><button className="inline-flex items-center gap-1 uppercase" onClick={() => setSort('fit')}>Fit<ArrowDownUp className="w-3 h-3" aria-hidden /></button></th>
-                  <th><button className="inline-flex items-center gap-1 uppercase" onClick={() => setSort('daysWaiting')}>Waiting<ArrowDownUp className="w-3 h-3" aria-hidden /></button></th>
+                  <th className="max-md:hidden"><button className="inline-flex items-center gap-1 uppercase" onClick={() => setSort('tiv')}>TIV<ArrowDownUp className="w-3 h-3" aria-hidden /></button></th>
+                  <th>Appetite</th><th className="max-md:hidden"><button className="inline-flex items-center gap-1 uppercase" onClick={() => setSort('fit')}>Fit<ArrowDownUp className="w-3 h-3" aria-hidden /></button></th>
+                  <th className="max-md:hidden"><button className="inline-flex items-center gap-1 uppercase" onClick={() => setSort('daysWaiting')}>Waiting<ArrowDownUp className="w-3 h-3" aria-hidden /></button></th>
                 </tr></thead>
                 <tbody>{rows.map((r, i) => (
                   <tr key={r.id} className="docket-row" style={{ animationDelay: `${Math.min(i, 20) * 20}ms` }} aria-selected={r.id === sel} tabIndex={0}
                     onClick={() => pick(r.id)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(r.id); } }}>
                     <td className="num" style={{ color: 'var(--ink-3)' }}>{sort === 'fifo' ? r.fifo : i + 1}</td>
-                    <td className="min-w-[220px]"><div className="font-semibold">{r.insured}</div>
-                      <div className="text-xs" style={{ color: 'var(--ink-3)' }}><span className="num">{r.id}</span> · {r.city}, {r.state} · {r.className}</div></td>
-                    <td className="num">{money(r.tiv)}</td>
+                    <td className="md:min-w-[220px]"><div className="font-semibold">{r.insured}</div>
+                      <div className="text-xs" style={{ color: 'var(--ink-3)' }}><span className="num">{r.id}</span> · {r.city}, {r.state} · {r.className}</div>
+                    <div className="md:hidden text-xs num mt-1">{money(r.tiv)} · Fit {Math.round(r.fit)} · {r.daysWaiting} d waiting</div></td>
+                    <td className="num max-md:hidden">{money(r.tiv)}</td>
                     <td><div className="flex flex-col gap-1 items-start"><AppetitePill a={r.appetite} /><CompletenessPill missing={r.missing} /></div></td>
-                    <td><FitMeter value={r.fit} /></td>
-                    <td className="num text-xs">{r.daysWaiting} d<div style={{ color: 'var(--ink-3)' }}>FIFO #{r.fifo}</div></td>
+                    <td className="max-md:hidden"><FitMeter value={r.fit} /></td>
+                    <td className="num text-xs max-md:hidden">{r.daysWaiting} d<div style={{ color: 'var(--ink-3)' }}>FIFO #{r.fifo}</div></td>
                   </tr>))}</tbody>
               </table>)}
           </div>
