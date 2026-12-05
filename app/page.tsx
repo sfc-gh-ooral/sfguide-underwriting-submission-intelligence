@@ -11,6 +11,7 @@ import { AppetitePill, CompletenessPill, Empty, ErrorNote, FitMeter, Kpi, PageSk
 import { useAsync } from '@/components/useAsync';
 import { data } from '@/lib/client';
 import type { Appetite, QueueRow } from '@/lib/types';
+import { useDialogKeys } from '@/lib/use-dialog-keys';
 
 type SortKey = 'fit' | 'fifo' | 'tiv' | 'daysWaiting';
 const SORTS: { key: SortKey; label: string }[] = [{ key: 'fit', label: 'Fit score' }, { key: 'fifo', label: 'First in, first out' }, { key: 'tiv', label: 'TIV' }, { key: 'daysWaiting', label: 'Days waiting' }];
@@ -25,6 +26,7 @@ export default function Docket() {
   const [text, setText] = useState('');
   const [sel, setSel] = useState<string>();
   const [sheet, setSheet] = useState(false);
+  useDialogKeys(sheet, () => setSheet(false));
 
   const rows = useMemo(() => {
     const r = (q.data?.rows ?? []).filter((x) => (appetite === 'ALL' || x.appetite === appetite) && (!onlyIncomplete || x.missing.length > 0) && (tier === 'ALL' || x.brokerTier === tier)

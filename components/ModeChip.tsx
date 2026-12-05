@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react';
 import { HOSTED_EXAMPLE } from '@/lib/hosted';
 import { fetchMode } from '@/lib/client';
 import { type Mode, preferSample, setPreferredMode } from '@/lib/mode';
+import { useDialogKeys } from '@/lib/use-dialog-keys';
 
 const REPO = 'https://github.com/sfc-gh-ooral/sfguide-underwriting-submission-intelligence';
 
@@ -14,6 +15,7 @@ export function ModeChip() {
   const [configured, setConfigured] = useState<boolean>();
   const [mode, setMode] = useState<Mode>();
   const [help, setHelp] = useState(false);
+  useDialogKeys(help, () => setHelp(false));
   const [modeError, setModeError] = useState<string>();
 
   useEffect(() => {
