@@ -128,9 +128,9 @@ function FileView({ d, onDecided }: { d: Detail; onDecided: () => void }) {
                     <ResponsiveContainer width="100%" height="100%">
                       <ComposedChart data={d.losses} margin={{ left: -8, right: 0, top: 4 }}>
                         <CartesianGrid strokeDasharray="2 4" stroke="var(--rule)" vertical={false} />
-                        <XAxis dataKey="year" tick={{ fontSize: 10, fill: 'var(--ink-3)' }} axisLine={false} tickLine={false} />
-                        <YAxis yAxisId="a" tickFormatter={(v: number) => money(v)} tick={{ fontSize: 10, fill: 'var(--ink-3)' }} axisLine={false} tickLine={false} />
-                        <YAxis yAxisId="b" orientation="right" allowDecimals={false} tick={{ fontSize: 10, fill: 'var(--ink-3)' }} width={24} axisLine={false} tickLine={false} />
+                        <XAxis dataKey="year" tick={{ fontSize: 11, fill: 'var(--ink-3)' }} axisLine={false} tickLine={false} />
+                        <YAxis yAxisId="a" tickFormatter={(v: number) => money(v)} tick={{ fontSize: 11, fill: 'var(--ink-3)' }} axisLine={false} tickLine={false} />
+                        <YAxis yAxisId="b" orientation="right" allowDecimals={false} tick={{ fontSize: 11, fill: 'var(--ink-3)' }} width={24} axisLine={false} tickLine={false} />
                         <Tooltip formatter={(v, n) => (n === 'Claims' ? v : money(Number(v)))} contentStyle={TIP} />
                         <Legend wrapperStyle={{ fontSize: 11 }} iconSize={8} />
                         <Bar yAxisId="a" dataKey="incurred" name="Incurred" fill="var(--saffron)" radius={[3, 3, 0, 0]} />

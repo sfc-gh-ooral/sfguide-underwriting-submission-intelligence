@@ -129,7 +129,7 @@ export function Markdown({ text }: { text: string }) {
 
 export function AppetitePill({ a }: { a: Appetite }) {
   const m = { IN: ['pill-sea', 'In appetite'], REFER: ['pill-amber', 'Refer'], OUT: ['pill-rust', 'Out of appetite'] }[a];
-  return <span className={`pill ${m[0]}`}><span className="w-1.5 h-1.5 rounded-full bg-current" aria-hidden />{m[1]}</span>;
+  return <span className={`pill ${m[0]} whitespace-nowrap`}><span className="w-1.5 h-1.5 rounded-full bg-current" aria-hidden />{m[1]}</span>;
 }
 
 export function CompletenessPill({ missing }: { missing: string[] }) {

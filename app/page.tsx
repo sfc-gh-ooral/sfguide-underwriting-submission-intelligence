@@ -69,8 +69,8 @@ export default function Docket() {
           <div className="h-40">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={days} margin={{ left: -24, right: 4, top: 6 }}>
-                <XAxis dataKey="date" tickFormatter={(d: string) => d.slice(5)} tick={{ fontSize: 10, fill: 'var(--ink-3)' }} axisLine={false} tickLine={false} interval={2} />
-                <YAxis allowDecimals={false} tick={{ fontSize: 10, fill: 'var(--ink-3)' }} axisLine={false} tickLine={false} />
+                <XAxis dataKey="date" tickFormatter={(d: string) => d.slice(5)} tick={{ fontSize: 11, fill: 'var(--ink-3)' }} axisLine={false} tickLine={false} interval={2} />
+                <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: 'var(--ink-3)' }} axisLine={false} tickLine={false} />
                 <Tooltip cursor={{ fill: 'color-mix(in srgb, var(--saffron) 12%, transparent)' }} contentStyle={TIP} formatter={(v) => [v, 'Submissions']} />
                 <Bar dataKey="count" fill="var(--sea)" radius={[3, 3, 0, 0]} />
               </BarChart>
@@ -96,7 +96,8 @@ export default function Docket() {
 
       <div className="grid xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] gap-3 items-start">
         <Panel pad={false} kicker="Work queue" title="Ranked submissions"
-          right={<div className="seg" role="group" aria-label="Rank by">{SORTS.slice(0, 2).map((s) => <button key={s.key} aria-pressed={sort === s.key} onClick={() => setSort(s.key)}>{s.label}</button>)}</div>}>
+          right={<><div className="seg hidden md:flex flex-wrap" role="group" aria-label="Rank by">{SORTS.map((s) => <button key={s.key} aria-pressed={sort === s.key} onClick={() => setSort(s.key)}>{s.label}</button>)}</div>
+            <select className="field !w-auto md:hidden" aria-label="Rank by" value={sort} onChange={(e) => setSort(e.target.value as SortKey)}>{SORTS.map((s) => <option key={s.key} value={s.key}>{s.label}</option>)}</select></>}>
           <div className="flex flex-wrap gap-2 px-4 pb-3">
             <label className="relative flex-1 min-w-[180px]"><span className="sr-only">Search submissions</span>
               <Search className="w-4 h-4 absolute left-2.5 top-2.5" style={{ color: 'var(--ink-3)' }} aria-hidden />

@@ -114,7 +114,7 @@ function ExposureMap({ p }: { p: Portfolio }) {
         {p.locations.map((l) => (
           <g key={l.loc} transform={`translate(${X(l.lon)},${Y(l.lat)})`}>
             <path d="M0 0 C-7 -9 -9 -13 -9 -17 A9 9 0 1 1 9 -17 C9 -13 7 -9 0 0Z" fill={l.coastal ? 'var(--rust)' : 'var(--sea)'} stroke="var(--sheet)" strokeWidth={1.5} />
-            <text x={0} y={-13.5} fontSize={10} textAnchor="middle" fill="var(--sheet)" fontWeight={700}>{l.loc}</text>
+            <text x={0} y={-13.5} fontSize={11} textAnchor="middle" fill="var(--sheet)" fontWeight={700}>{l.loc}</text>
             <title>{`Location ${l.loc}: ${l.city} · ${money(l.tiv)} · ${l.kmToCoast} km to coast`}</title>
           </g>
         ))}
