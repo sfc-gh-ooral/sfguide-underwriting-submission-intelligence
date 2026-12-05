@@ -102,3 +102,10 @@ Distinct choices: warm paper background, marine top bar, saffron accent, IBM Ple
 figures, an inbox-style split pane, and a document viewer with extraction highlights as the visual
 centerpiece. The landing page uses an editorial "case file" layout (left-aligned headline with a docket
 card mock beside it), not a centered gradient hero.
+
+## Phone and accessibility
+
+- Below `md` the queue drops the TIV, Fit and Waiting columns and shows them as a second line under the insured, so no key number sits behind horizontal scroll. The table returns at `md+`.
+- Functional text is never below 11px. Queue rows are focusable and activate with Enter or Space; sort controls are real buttons.
+- Page width never scrolls horizontally at 390px; only the section nav strip scrolls by design.
+- `app/not-found.tsx` and `app/icon.svg` cover missing routes and the favicon 404.

@@ -73,7 +73,7 @@ function PortfolioFit() {
                   <tr key={l.loc}><td className="num">{l.loc}</td><td className="text-xs">{l.city}, {l.state}<div style={{ color: 'var(--ink-3)' }}>{l.construction} · {l.yearBuilt}</div></td>
                     <td className="text-right num">{money(l.tiv)}</td>
                     <td className="text-right">{l.coastal ? <span className="pill pill-rust num">{l.kmToCoast} km</span> : <span className="num">{l.kmToCoast} km</span>}</td>
-                    <td className="text-right num">{money(l.nearbyTiv)}<div className="text-[10.5px]" style={{ color: 'var(--ink-3)' }}>{l.nearbyPolicies} policies</div></td></tr>))}</tbody>
+                    <td className="text-right num">{money(l.nearbyTiv)}<div className="text-[11px]" style={{ color: 'var(--ink-3)' }}>{l.nearbyPolicies} policies</div></td></tr>))}</tbody>
               </table>
             </div>
           </Panel>

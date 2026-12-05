@@ -51,7 +51,7 @@ export default function Shell({ children }: { children: ReactNode }) {
           <div className="ml-auto flex items-center gap-1.5 sm:gap-3 shrink-0">
             <ModeChip />
             <span className="hidden lg:inline-flex items-center gap-2 rounded-full pl-1 pr-3 py-1 text-xs" style={{ background: 'var(--marine-2)', color: 'var(--bar-text)' }} title="Fictional persona for this example">
-              <span className="w-6 h-6 rounded-full inline-flex items-center justify-center text-[10px] font-semibold" style={{ background: 'var(--saffron)', color: '#0F2A3A' }}>MO</span>
+              <span className="w-6 h-6 rounded-full inline-flex items-center justify-center text-[11px] font-semibold" style={{ background: 'var(--saffron)', color: '#0F2A3A' }}>MO</span>
               M. Okafor · Property UW
             </span>
             <ThemeToggle />

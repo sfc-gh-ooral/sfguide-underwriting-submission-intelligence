@@ -88,7 +88,7 @@ function FileView({ d, onDecided }: { d: Detail; onDecided: () => void }) {
                   <button key={f.key} onClick={() => { setFocus(f.key); setDoc('application'); }} aria-pressed={focus === f.key}
                     className="text-left rounded-lg border px-3 py-2 transition-colors hover:border-[var(--ink-3)]"
                     style={{ borderColor: focus === f.key ? 'var(--saffron)' : 'var(--rule)', background: focus === f.key ? 'color-mix(in srgb, var(--saffron) 10%, var(--sheet))' : 'var(--sheet)' }}>
-                    <div className="label !text-[10.5px]">{f.label}</div>
+                    <div className="label !text-[11px]">{f.label}</div>
                     <div className="text-[13px] font-medium break-words">{f.value || '—'}</div>
                   </button>))}
               </div>
