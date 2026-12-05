@@ -73,7 +73,7 @@ function PortfolioFit() {
                   <tr key={l.loc}><td className="num">{l.loc}</td><td className="text-xs">{l.city}, {l.state}<div style={{ color: 'var(--ink-3)' }}>{l.construction} · {l.yearBuilt}</div></td>
                     <td className="text-right num">{money(l.tiv)}</td>
                     <td className="text-right">{l.coastal ? <span className="pill pill-rust num">{l.kmToCoast} km</span> : <span className="num">{l.kmToCoast} km</span>}</td>
-                    <td className="text-right num">{money(l.nearbyTiv)}<div className="text-[10.5px]" style={{ color: 'var(--ink-3)' }}>{l.nearbyPolicies} policies</div></td></tr>))}</tbody>
+                    <td className="text-right num">{money(l.nearbyTiv)}<div className="text-[11px]" style={{ color: 'var(--ink-3)' }}>{l.nearbyPolicies} policies</div></td></tr>))}</tbody>
               </table>
             </div>
           </Panel>
@@ -114,7 +114,7 @@ function ExposureMap({ p }: { p: Portfolio }) {
         {p.locations.map((l) => (
           <g key={l.loc} transform={`translate(${X(l.lon)},${Y(l.lat)})`}>
             <path d="M0 0 C-7 -9 -9 -13 -9 -17 A9 9 0 1 1 9 -17 C9 -13 7 -9 0 0Z" fill={l.coastal ? 'var(--rust)' : 'var(--sea)'} stroke="var(--sheet)" strokeWidth={1.5} />
-            <text x={0} y={-13.5} fontSize={10} textAnchor="middle" fill="var(--sheet)" fontWeight={700}>{l.loc}</text>
+            <text x={0} y={-13.5} fontSize={11} textAnchor="middle" fill="var(--sheet)" fontWeight={700}>{l.loc}</text>
             <title>{`Location ${l.loc}: ${l.city} · ${money(l.tiv)} · ${l.kmToCoast} km to coast`}</title>
           </g>
         ))}

@@ -11,6 +11,7 @@ import { AppetitePill, CompletenessPill, Empty, ErrorNote, FitMeter, Kpi, PageSk
 import { useAsync } from '@/components/useAsync';
 import { data } from '@/lib/client';
 import type { Appetite, QueueRow } from '@/lib/types';
+import { useDialogKeys } from '@/lib/use-dialog-keys';
 
 type SortKey = 'fit' | 'fifo' | 'tiv' | 'daysWaiting';
 const SORTS: { key: SortKey; label: string }[] = [{ key: 'fit', label: 'Fit score' }, { key: 'fifo', label: 'First in, first out' }, { key: 'tiv', label: 'TIV' }, { key: 'daysWaiting', label: 'Days waiting' }];
@@ -25,6 +26,7 @@ export default function Docket() {
   const [text, setText] = useState('');
   const [sel, setSel] = useState<string>();
   const [sheet, setSheet] = useState(false);
+  useDialogKeys(sheet, () => setSheet(false));
 
   const rows = useMemo(() => {
     const r = (q.data?.rows ?? []).filter((x) => (appetite === 'ALL' || x.appetite === appetite) && (!onlyIncomplete || x.missing.length > 0) && (tier === 'ALL' || x.brokerTier === tier)
@@ -67,8 +69,8 @@ export default function Docket() {
           <div className="h-40">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={days} margin={{ left: -24, right: 4, top: 6 }}>
-                <XAxis dataKey="date" tickFormatter={(d: string) => d.slice(5)} tick={{ fontSize: 10, fill: 'var(--ink-3)' }} axisLine={false} tickLine={false} interval={2} />
-                <YAxis allowDecimals={false} tick={{ fontSize: 10, fill: 'var(--ink-3)' }} axisLine={false} tickLine={false} />
+                <XAxis dataKey="date" tickFormatter={(d: string) => d.slice(5)} tick={{ fontSize: 11, fill: 'var(--ink-3)' }} axisLine={false} tickLine={false} interval={2} />
+                <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: 'var(--ink-3)' }} axisLine={false} tickLine={false} />
                 <Tooltip cursor={{ fill: 'color-mix(in srgb, var(--saffron) 12%, transparent)' }} contentStyle={TIP} formatter={(v) => [v, 'Submissions']} />
                 <Bar dataKey="count" fill="var(--sea)" radius={[3, 3, 0, 0]} />
               </BarChart>
@@ -94,7 +96,8 @@ export default function Docket() {
 
       <div className="grid xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] gap-3 items-start">
         <Panel pad={false} kicker="Work queue" title="Ranked submissions"
-          right={<div className="seg" role="group" aria-label="Rank by">{SORTS.slice(0, 2).map((s) => <button key={s.key} aria-pressed={sort === s.key} onClick={() => setSort(s.key)}>{s.label}</button>)}</div>}>
+          right={<><div className="seg hidden md:flex flex-wrap" role="group" aria-label="Rank by">{SORTS.map((s) => <button key={s.key} aria-pressed={sort === s.key} onClick={() => setSort(s.key)}>{s.label}</button>)}</div>
+            <select className="field !w-auto md:hidden" aria-label="Rank by" value={sort} onChange={(e) => setSort(e.target.value as SortKey)}>{SORTS.map((s) => <option key={s.key} value={s.key}>{s.label}</option>)}</select></>}>
           <div className="flex flex-wrap gap-2 px-4 pb-3">
             <label className="relative flex-1 min-w-[180px]"><span className="sr-only">Search submissions</span>
               <Search className="w-4 h-4 absolute left-2.5 top-2.5" style={{ color: 'var(--ink-3)' }} aria-hidden />
@@ -108,23 +111,24 @@ export default function Docket() {
           </div>
           <div className="relative overflow-auto max-h-[640px] border-t" style={{ borderColor: 'var(--rule)' }}>
             {rows.length === 0 ? <div className="p-4"><Empty title="No submissions match">Clear a filter to see more of the docket.</Empty></div> : (
-              <table className="dtable min-w-[680px]" aria-label="Submissions">
+              <table className="dtable md:min-w-[680px] w-full" aria-label="Submissions">
                 <thead><tr>
                   <th>{sort === 'fifo' ? 'FIFO' : 'Rank'}</th><th>Insured</th>
-                  <th><button className="inline-flex items-center gap-1 uppercase" onClick={() => setSort('tiv')}>TIV<ArrowDownUp className="w-3 h-3" aria-hidden /></button></th>
-                  <th>Appetite</th><th><button className="inline-flex items-center gap-1 uppercase" onClick={() => setSort('fit')}>Fit<ArrowDownUp className="w-3 h-3" aria-hidden /></button></th>
-                  <th><button className="inline-flex items-center gap-1 uppercase" onClick={() => setSort('daysWaiting')}>Waiting<ArrowDownUp className="w-3 h-3" aria-hidden /></button></th>
+                  <th className="max-md:hidden"><button className="inline-flex items-center gap-1 uppercase" onClick={() => setSort('tiv')}>TIV<ArrowDownUp className="w-3 h-3" aria-hidden /></button></th>
+                  <th>Appetite</th><th className="max-md:hidden"><button className="inline-flex items-center gap-1 uppercase" onClick={() => setSort('fit')}>Fit<ArrowDownUp className="w-3 h-3" aria-hidden /></button></th>
+                  <th className="max-md:hidden"><button className="inline-flex items-center gap-1 uppercase" onClick={() => setSort('daysWaiting')}>Waiting<ArrowDownUp className="w-3 h-3" aria-hidden /></button></th>
                 </tr></thead>
                 <tbody>{rows.map((r, i) => (
                   <tr key={r.id} className="docket-row" style={{ animationDelay: `${Math.min(i, 20) * 20}ms` }} aria-selected={r.id === sel} tabIndex={0}
                     onClick={() => pick(r.id)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(r.id); } }}>
                     <td className="num" style={{ color: 'var(--ink-3)' }}>{sort === 'fifo' ? r.fifo : i + 1}</td>
-                    <td className="min-w-[220px]"><div className="font-semibold">{r.insured}</div>
-                      <div className="text-xs" style={{ color: 'var(--ink-3)' }}><span className="num">{r.id}</span> · {r.city}, {r.state} · {r.className}</div></td>
-                    <td className="num">{money(r.tiv)}</td>
+                    <td className="md:min-w-[220px]"><div className="font-semibold">{r.insured}</div>
+                      <div className="text-xs" style={{ color: 'var(--ink-3)' }}><span className="num">{r.id}</span> · {r.city}, {r.state} · {r.className}</div>
+                    <div className="md:hidden text-xs num mt-1">{money(r.tiv)} · Fit {Math.round(r.fit)} · {r.daysWaiting} d waiting</div></td>
+                    <td className="num max-md:hidden">{money(r.tiv)}</td>
                     <td><div className="flex flex-col gap-1 items-start"><AppetitePill a={r.appetite} /><CompletenessPill missing={r.missing} /></div></td>
-                    <td><FitMeter value={r.fit} /></td>
-                    <td className="num text-xs">{r.daysWaiting} d<div style={{ color: 'var(--ink-3)' }}>FIFO #{r.fifo}</div></td>
+                    <td className="max-md:hidden"><FitMeter value={r.fit} /></td>
+                    <td className="num text-xs max-md:hidden">{r.daysWaiting} d<div style={{ color: 'var(--ink-3)' }}>FIFO #{r.fifo}</div></td>
                   </tr>))}</tbody>
               </table>)}
           </div>

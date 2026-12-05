@@ -15,7 +15,7 @@ export function Wordmark() {
       <LogoMark />
       <span className="leading-tight min-w-0 hidden sm:block">
         <span className="block text-[15px] font-semibold tracking-tight" style={{ color: 'var(--bar-text)' }}>Quorvane</span>
-        <span className="block text-[10.5px] uppercase tracking-[.14em] truncate" style={{ color: 'var(--bar-muted)' }}>Submission desk</span>
+        <span className="block text-[11px] uppercase tracking-[.14em] truncate" style={{ color: 'var(--bar-muted)' }}>Submission desk</span>
       </span>
     </span>
   );

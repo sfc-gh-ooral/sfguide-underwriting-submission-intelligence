@@ -60,7 +60,7 @@ export function Reasoning({ kind }: { kind: ReasoningKind }) {
         {steps.map((s, i) => {
           const state = i < step ? 'done' : i === step ? 'active' : 'todo';
           return (
-            <li key={s} className="flex items-center gap-2.5 text-[13px]" style={{ color: state === 'todo' ? 'var(--ink-3)' : 'var(--ink)', opacity: state === 'todo' ? 0.7 : 1 }}>
+            <li key={s} className="flex items-center gap-2.5 text-[13px]" style={{ color: state === 'todo' ? 'var(--ink-2)' : 'var(--ink)' }}>
               {state === 'done' ? <Check className="w-4 h-4 shrink-0" style={{ color: 'var(--sea)' }} aria-hidden />
                 : state === 'active' ? <Loader2 className="w-4 h-4 shrink-0 animate-spin" style={{ color: 'var(--ai)' }} aria-hidden />
                 : <span className="w-4 h-4 shrink-0 rounded-full border" style={{ borderColor: 'var(--rule)' }} aria-hidden />}

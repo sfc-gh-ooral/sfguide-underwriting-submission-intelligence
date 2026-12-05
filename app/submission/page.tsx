@@ -88,7 +88,7 @@ function FileView({ d, onDecided }: { d: Detail; onDecided: () => void }) {
                   <button key={f.key} onClick={() => { setFocus(f.key); setDoc('application'); }} aria-pressed={focus === f.key}
                     className="text-left rounded-lg border px-3 py-2 transition-colors hover:border-[var(--ink-3)]"
                     style={{ borderColor: focus === f.key ? 'var(--saffron)' : 'var(--rule)', background: focus === f.key ? 'color-mix(in srgb, var(--saffron) 10%, var(--sheet))' : 'var(--sheet)' }}>
-                    <div className="label !text-[10.5px]">{f.label}</div>
+                    <div className="label !text-[11px]">{f.label}</div>
                     <div className="text-[13px] font-medium break-words">{f.value || '—'}</div>
                   </button>))}
               </div>
@@ -128,9 +128,9 @@ function FileView({ d, onDecided }: { d: Detail; onDecided: () => void }) {
                     <ResponsiveContainer width="100%" height="100%">
                       <ComposedChart data={d.losses} margin={{ left: -8, right: 0, top: 4 }}>
                         <CartesianGrid strokeDasharray="2 4" stroke="var(--rule)" vertical={false} />
-                        <XAxis dataKey="year" tick={{ fontSize: 10, fill: 'var(--ink-3)' }} axisLine={false} tickLine={false} />
-                        <YAxis yAxisId="a" tickFormatter={(v: number) => money(v)} tick={{ fontSize: 10, fill: 'var(--ink-3)' }} axisLine={false} tickLine={false} />
-                        <YAxis yAxisId="b" orientation="right" allowDecimals={false} tick={{ fontSize: 10, fill: 'var(--ink-3)' }} width={24} axisLine={false} tickLine={false} />
+                        <XAxis dataKey="year" tick={{ fontSize: 11, fill: 'var(--ink-3)' }} axisLine={false} tickLine={false} />
+                        <YAxis yAxisId="a" tickFormatter={(v: number) => money(v)} tick={{ fontSize: 11, fill: 'var(--ink-3)' }} axisLine={false} tickLine={false} />
+                        <YAxis yAxisId="b" orientation="right" allowDecimals={false} tick={{ fontSize: 11, fill: 'var(--ink-3)' }} width={24} axisLine={false} tickLine={false} />
                         <Tooltip formatter={(v, n) => (n === 'Claims' ? v : money(Number(v)))} contentStyle={TIP} />
                         <Legend wrapperStyle={{ fontSize: 11 }} iconSize={8} />
                         <Bar yAxisId="a" dataKey="incurred" name="Incurred" fill="var(--saffron)" radius={[3, 3, 0, 0]} />
